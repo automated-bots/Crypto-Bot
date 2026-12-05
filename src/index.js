@@ -61,6 +61,8 @@ app.use(express.urlencoded({ extended: false }))
 
 // Receive Telegram updates
 app.post(`/bot${TELEGRAM_SECRET_HASH}`, async (req, res) => {
+  // Let initialization failures reach Express so Telegram retries the update.
+  await bot.init()
   await bot.handleUpdate(req.body)
   res.sendStatus(200)
 })
